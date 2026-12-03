@@ -51,28 +51,6 @@ train_disease_cnn.py  train the real MobileNetV2 disease model on PlantVillage
 - Authoring note: engine, API handlers and UI were tested in a sandbox without FastAPI installed (API handlers tested
   with stubs, UI in headless Chromium). Run `uvicorn` once on your machine and click through before the demo.
 
-## 24-hour round plan
-| Hours | Goal |
-|-------|------|
-| 0-2   | Run the prototype, split work: data / ML / UI / pitch |
-| 2-8   | Real data: Agmarknet prices (3-5 crops for your region), real yield stats; train disease CNN |
-| 8-14  | Replace synthetic generators, validate outputs with an agri expert/KVK if reachable |
-| 14-19 | Polish UI, add field-photo samples, mobile test, Kannada proofreading |
-| 19-22 | Deploy (Render / Railway / HF Spaces), record 2-min backup demo video |
-| 22-24 | Rehearse 3-min pitch + Q&A |
-
-## 3-minute demo script
-1. (20s) Problem: farmers get disease, weather, price info from different places - nobody tells them the *profit decision*.
-2. (60s) Live: pick Tomato + Davangere, upload leaf photo -> disease + severity -> risk with reasons -> "Treat now" with profit comparison -> price chart with best selling week.
-3. (30s) Switch to Kannada, press the speaker button - advice read aloud.
-4. (30s) "Best crop to grow here" table - risk-adjusted ranking.
-5. (30s) Architecture + honesty slide: what's real, what's synthetic, how real data plugs in. Scalability: more crops/regions = data only.
-
-## Likely judge questions
-- *Accuracy?* Show validation numbers from the real CNN/real price data once you train it; be upfront about the synthetic parts.
-- *Why Monte-Carlo?* Farming decisions are about uncertainty; a single number hides the risk of loss.
-- *Connectivity?* PWA/offline caching and SMS/WhatsApp alerts are the next step.
-
 ---
 # NEW: AI Soil Lab Report Analyzer & Crop Recommendation
 
