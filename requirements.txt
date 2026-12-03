@@ -1,0 +1,15 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+numpy
+pandas
+scikit-learn
+joblib
+pillow
+# --- AI Soil Lab Report Analyzer ---
+pymupdf          # reads PDF text and renders scanned pages
+pytesseract      # OCR wrapper (the Tesseract program must be installed separately - see README)
+reportlab        # builds the downloadable PDF report
+pdfplumber       # fallback PDF reader if PyMuPDF is unavailable
+# Optional:
+# pymongo        # only if you set MONGODB_URI to store reports in MongoDB
+# tensorflow>=2.15   # only for the real CNN disease model (train_disease_cnn.py)
