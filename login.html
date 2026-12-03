@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign in - AgroGenius AI</title>
+<style>
+:root{--loam:#2a1c12;--loam2:#3b281a;--gold:#f0b43c;--leaf:#2f7a3b;--leafd:#1b5e20;--ink:#1d2a1f;--gr:#5d6b5f;--line:#d3dccf;--bg:#f1f5ee;--card:#fff;--red:#b3261e}
+@media(prefers-color-scheme:dark){:root{--ink:#eef3ea;--gr:#a6b3a8;--line:#3a463c;--bg:#121712;--card:#1a211b}}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:Segoe UI,Roboto,"Noto Sans Kannada","Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:1.15fr 1fr}
+.art{position:relative;overflow:hidden;background:linear-gradient(#f7d58a 0%,#f0a64a 38%,var(--loam) 38.1%,var(--loam2) 100%);color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:40px 48px;min-height:100vh}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art>*:not(svg){position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--loam)}
+.brand i{font-style:normal;font-size:28px}
+.say{max-width:520px}
+.say h2{font-family:Georgia,"Noto Serif Kannada","Noto Serif Devanagari",serif;font-size:clamp(30px,3.6vw,50px);line-height:1.1;margin:0 0 14px;font-weight:700}
+.say p{margin:0;font-size:16px;line-height:1.5;color:#f6e9d3;max-width:44ch}
+.read{background:rgba(20,12,6,.62);border:1px solid rgba(240,180,60,.5);border-radius:12px;padding:14px 16px;max-width:430px;backdrop-filter:blur(4px)}
+.read small{display:block;color:var(--gold);font-weight:600;margin-bottom:4px}
+.read div{font-size:15px;line-height:1.45;min-height:44px;transition:opacity .4s}
+.form{display:flex;align-items:center;justify-content:center;padding:32px 24px}
+.box{width:100%;max-width:400px}
+.top{display:flex;justify-content:flex-end;margin-bottom:28px}
+select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+h1{margin:0 0 6px;font-family:Georgia,"Noto Serif Kannada","Noto Serif Devanagari",serif;font-size:30px;color:var(--ink)}
+.sub{color:var(--gr);margin:0 0 20px;font-size:15px}
+.tabs{display:flex;border-bottom:2px solid var(--line);margin-bottom:18px}
+.tabs button{flex:1;background:none;border:0;padding:10px;font-size:15px;font-weight:600;color:var(--gr);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button[aria-selected=true]{color:var(--leafd);border-color:var(--gold)}
+@media(prefers-color-scheme:dark){.tabs button[aria-selected=true]{color:#8fd197}}
+label{display:block;font-size:13.5px;color:var(--gr);margin:14px 0 5px}
+input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:var(--card);color:var(--ink);font-family:inherit}
+input:focus,button:focus-visible,select:focus-visible{outline:3px solid rgba(240,180,60,.6);outline-offset:1px;border-color:var(--leaf)}
+.pw{position:relative}.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--leafd);font-weight:600;font-size:13px;cursor:pointer;padding:8px}
+@media(prefers-color-scheme:dark){.pw button{color:#8fd197}}
+.go{width:100%;margin-top:22px;background:var(--leafd);color:#fff;border:0;border-radius:10px;padding:13px;font-size:16px;font-weight:700;cursor:pointer}
+.go:hover{background:var(--leaf)}.go:disabled{opacity:.6;cursor:wait}
+.err{margin-top:14px;padding:10px 12px;border-left:4px solid var(--red);background:rgba(179,38,30,.08);border-radius:6px;font-size:14px;color:var(--red)}
+.hint{font-size:12.5px;color:var(--gr);margin-top:6px}
+.fine{margin-top:26px;font-size:12.5px;color:var(--gr);line-height:1.5}
+.hide{display:none!important}
+@media(max-width:860px){body{grid-template-columns:1fr}.art{min-height:0;padding:22px 22px 26px;gap:22px}.read{display:none}.say h2{font-size:28px}.form{padding:24px 20px 40px}.top{margin-bottom:16px}}
+@media(prefers-reduced-motion:reduce){.read div{transition:none}}
+</style>
+</head>
+<body>
+<section class="art" aria-hidden="false">
+  <svg id="field" viewBox="0 0 800 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <a class="brand" href="/" style="text-decoration:none"><i>🌾</i>AgroGenius AI</a>
+  <div class="say"><h2 id="tag"></h2><p id="tagp"></p></div>
+  <div class="read"><small id="rlab"></small><div id="rtxt"></div></div>
+</section>
+<main class="form">
+  <div class="box">
+    <div class="top"><select id="lang" aria-label="Language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option></select></div>
+    <h1 id="h1"></h1><p class="sub" id="sub"></p>
+    <div class="tabs" role="tablist"><button role="tab" id="tIn" aria-selected="true"></button><button role="tab" id="tUp" aria-selected="false"></button></div>
+    <form id="f" novalidate>
+      <div id="nameRow" class="hide"><label for="name" id="lName"></label><input id="name" autocomplete="name" maxlength="60"></div>
+      <label for="email" id="lEmail"></label><input id="email" type="email" autocomplete="email" inputmode="email">
+      <label for="pw" id="lPw"></label>
+      <div class="pw"><input id="pw" type="password" autocomplete="current-password" maxlength="128"><button type="button" id="eye"></button></div>
+      <div class="hint hide" id="pwHint"></div>
+      <button class="go" id="go" type="submit"></button>
+      <div class="err hide" id="err" role="alert"></div>
+    </form>
+    <p class="fine" id="fine"></p>
+  </div>
+</main>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const T={
+en:{tag:"Your farm, read by AI every morning.",tagp:"Weather, soil, disease and mandi prices combined into one decision: what to do today and what to grow next.",rlab:"Example insight",
+ ins:["Rain expected in 2 days: hold off fertilizer and spraying.","Ragi prices usually rise 3 to 5 weeks after harvest. Compare before you sell.","Leaf spots after humid days? Photograph one leaf and check it."],
+ h1:"Welcome back",h1u:"Create your farmer account",sub:"Sign in to see your farm dashboard.",subu:"It takes under a minute. No payment needed.",tIn:"Sign in",tUp:"Create account",name:"Full name",email:"Email",pw:"Password",pwHint:"Use at least 8 characters.",show:"Show",hide:"Hide",in:"Sign in",up:"Create account",busy:"Please wait...",
+ fine:"AgroGenius AI gives decision support. Always confirm with your local KVK or agriculture officer.",
+ eName:"Enter your full name.",eEmail:"Enter a valid email address.",ePw:"Password must be at least 8 characters.",eNet:"Could not reach the server. Check your connection and try again."},
+kn:{tag:"ಪ್ರತಿದಿನ ಬೆಳಗ್ಗೆ ಎಐ ಓದುವ ನಿಮ್ಮ ಹೊಲ.",tagp:"ಹವಾಮಾನ, ಮಣ್ಣು, ರೋಗ ಮತ್ತು ಮಂಡಿ ಬೆಲೆಗಳು ಒಂದೇ ನಿರ್ಧಾರದಲ್ಲಿ: ಇಂದು ಏನು ಮಾಡಬೇಕು, ಮುಂದೆ ಏನು ಬೆಳೆಯಬೇಕು.",rlab:"ಉದಾಹರಣೆ ಸಲಹೆ",
+ ins:["2 ದಿನದಲ್ಲಿ ಮಳೆ ಸಾಧ್ಯ: ಗೊಬ್ಬರ ಮತ್ತು ಸಿಂಪಡಣೆ ಮುಂದೂಡಿ.","ರಾಗಿ ಬೆಲೆ ಕೊಯ್ಲಿನ 3-5 ವಾರಗಳ ನಂತರ ಹೆಚ್ಚಾಗುತ್ತದೆ. ಮಾರುವ ಮೊದಲು ಹೋಲಿಸಿ.","ತೇವದ ದಿನಗಳ ನಂತರ ಎಲೆಯಲ್ಲಿ ಚುಕ್ಕೆಗಳೇ? ಒಂದು ಎಲೆಯ ಫೋಟೋ ತೆಗೆದು ಪರೀಕ್ಷಿಸಿ."],
+ h1:"ಮತ್ತೆ ಸ್ವಾಗತ",h1u:"ನಿಮ್ಮ ರೈತ ಖಾತೆ ತೆರೆಯಿರಿ",sub:"ನಿಮ್ಮ ಹೊಲದ ಡ್ಯಾಶ್‌ಬೋರ್ಡ್ ನೋಡಲು ಸೈನ್ ಇನ್ ಮಾಡಿ.",subu:"ಒಂದು ನಿಮಿಷಕ್ಕಿಂತ ಕಡಿಮೆ ಸಮಯ. ಹಣ ಬೇಡ.",tIn:"ಸೈನ್ ಇನ್",tUp:"ಖಾತೆ ತೆರೆಯಿರಿ",name:"ಪೂರ್ಣ ಹೆಸರು",email:"ಇಮೇಲ್",pw:"ಪಾಸ್‌ವರ್ಡ್",pwHint:"ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳು ಬೇಕು.",show:"ತೋರಿಸಿ",hide:"ಮರೆಮಾಡಿ",in:"ಸೈನ್ ಇನ್",up:"ಖಾತೆ ತೆರೆಯಿರಿ",busy:"ದಯವಿಟ್ಟು ಕಾಯಿರಿ...",
+ fine:"ಎಐ ಅಗ್ರೋಜೀನಿಯಸ್ ನಿರ್ಧಾರಕ್ಕೆ ನೆರವು ನೀಡುತ್ತದೆ. ಯಾವಾಗಲೂ ನಿಮ್ಮ ಸ್ಥಳೀಯ ಕೆವಿಕೆ ಅಥವಾ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+ eName:"ಪೂರ್ಣ ಹೆಸರು ನಮೂದಿಸಿ.",eEmail:"ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸ ನಮೂದಿಸಿ.",ePw:"ಪಾಸ್‌ವರ್ಡ್ ಕನಿಷ್ಠ 8 ಅಕ್ಷರಗಳಿರಬೇಕು.",eNet:"ಸರ್ವರ್ ತಲುಪಲಾಗಲಿಲ್ಲ. ಸಂಪರ್ಕ ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."},
+hi:{tag:"हर सुबह एआई पढ़ता है आपका खेत।",tagp:"मौसम, मिट्टी, रोग और मंडी भाव एक ही फ़ैसले में: आज क्या करें और आगे क्या उगाएँ।",rlab:"उदाहरण सलाह",
+ ins:["2 दिन में बारिश की संभावना: खाद और छिड़काव रोक दें।","रागी के भाव कटाई के 3-5 हफ़्ते बाद बढ़ते हैं। बेचने से पहले तुलना करें।","नमी वाले दिनों के बाद पत्तों पर धब्बे? एक पत्ती की फ़ोटो लेकर जाँचें।"],
+ h1:"वापसी पर स्वागत है",h1u:"अपना किसान खाता बनाएँ",sub:"अपना खेत डैशबोर्ड देखने के लिए साइन इन करें।",subu:"एक मिनट से कम समय लगता है। कोई भुगतान नहीं।",tIn:"साइन इन",tUp:"खाता बनाएँ",name:"पूरा नाम",email:"ईमेल",pw:"पासवर्ड",pwHint:"कम से कम 8 अक्षर रखें।",show:"दिखाएँ",hide:"छिपाएँ",in:"साइन इन",up:"खाता बनाएँ",busy:"कृपया प्रतीक्षा करें...",
+ fine:"एग्रोजीनियस एआई निर्णय में सहायता देता है। हमेशा अपने स्थानीय केवीके या कृषि अधिकारी से पुष्टि करें।",
+ eName:"अपना पूरा नाम लिखें।",eEmail:"सही ईमेल पता लिखें।",ePw:"पासवर्ड कम से कम 8 अक्षर का होना चाहिए।",eNet:"सर्वर तक नहीं पहुँचा जा सका। कनेक्शन जाँचें और फिर प्रयास करें।"}
+};
+let lang="en",signup=false,pwShown=false,k=0;
+try{const v=JSON.parse(localStorage.getItem("agro.lang"));if(T[v])lang=v}catch(e){}
+const L=()=>T[lang];
+function paint(){
+  const t=L();$("lang").value=lang;document.documentElement.lang=lang;
+  $("tag").textContent=t.tag;$("tagp").textContent=t.tagp;$("rlab").textContent=t.rlab;$("rtxt").textContent=t.ins[k%t.ins.length];
+  $("h1").textContent=signup?t.h1u:t.h1;$("sub").textContent=signup?t.subu:t.sub;
+  $("tIn").textContent=t.tIn;$("tUp").textContent=t.tUp;$("tIn").setAttribute("aria-selected",!signup);$("tUp").setAttribute("aria-selected",signup);
+  $("lName").textContent=t.name;$("lEmail").textContent=t.email;$("lPw").textContent=t.pw;$("pwHint").textContent=t.pwHint;
+  $("eye").textContent=pwShown?t.hide:t.show;$("go").textContent=signup?t.up:t.in;$("fine").textContent=t.fine;
+  $("nameRow").classList.toggle("hide",!signup);$("pwHint").classList.toggle("hide",!signup);
+  $("pw").autocomplete=signup?"new-password":"current-password";
+}
+function mode(s){signup=s;$("err").classList.add("hide");paint()}
+function showErr(m){const e=$("err");e.textContent=m;e.classList.remove("hide")}
+$("lang").onchange=()=>{lang=$("lang").value;try{localStorage.setItem("agro.lang",JSON.stringify(lang))}catch(e){}paint()};
+$("tIn").onclick=()=>mode(false);$("tUp").onclick=()=>mode(true);
+$("eye").onclick=()=>{pwShown=!pwShown;$("pw").type=pwShown?"text":"password";paint()};
+$("f").onsubmit=async ev=>{
+  ev.preventDefault();$("err").classList.add("hide");const t=L();
+  const name=$("name").value.trim(),email=$("email").value.trim(),pw=$("pw").value;
+  if(signup&&name.length<2)return showErr(t.eName);
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email))return showErr(t.eEmail);
+  if(signup&&pw.length<8)return showErr(t.ePw);
+  if(!pw)return showErr(t.ePw);
+  const b=$("go");b.disabled=true;b.textContent=t.busy;
+  try{
+    const r=await fetch(signup?"/api/auth/register":"/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(signup?{name,email,password:pw}:{email,password:pw})});
+    let d=null;try{d=await r.json()}catch(e){}
+    if(!r.ok){const m=d&&d.detail&&(d.detail.message||(Array.isArray(d.detail)?t.ePw:d.detail));showErr(typeof m==="string"?m:t.eNet);b.disabled=false;paint();return}
+    location.href="/app";
+  }catch(e){showErr(t.eNet);b.disabled=false;paint()}
+};
+/* furrow field: rows converge on a low sun */
+(function(){
+  const s=document.getElementById("field"),vx=400,hy=340,ns="http://www.w3.org/2000/svg";let h='<circle cx="400" cy="330" r="74" fill="#fff3c9" opacity=".85"/><circle cx="400" cy="330" r="46" fill="#f0b43c"/>';
+  for(let i=-14;i<=14;i++){const x=vx+i*74;h+='<path d="M'+vx+' '+hy+'L'+x+' 900" stroke="'+(i%2?"#5a3d27":"#1f130b")+'" stroke-width="'+(Math.abs(i)<3?3:7)+'" opacity=".55" fill="none"/>'}
+  for(let j=1;j<=7;j++){const y=hy+Math.pow(j,2.05)*10.5;h+='<path d="M0 '+y+'H800" stroke="#f0b43c" stroke-opacity="'+(0.05+j*.02)+'" stroke-width="1"/>'}
+  s.innerHTML=h;
+})();
+setInterval(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const d=$("rtxt");d.style.opacity=0;setTimeout(()=>{k++;d.textContent=L().ins[k%L().ins.length];d.style.opacity=1},400)},5200);
+paint();
+})();
+</script>
+</body>
+</html>

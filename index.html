@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgroGenius AI - Smart Farming</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/soil.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <div class="brand"><span class="logo">🌾</span><div><b>AgroGenius AI</b><small>Smart Farming</small></div></div>
+    <nav id="nav" aria-label="Main"></nav>
+    <div class="sidefoot">Decision support for farmers.<br>Always confirm with your local KVK / agriculture officer.</div>
+  </aside>
+  <div id="wrap">
+    <header id="top">
+      <button id="burger" aria-label="Menu">☰</button>
+      <h1 id="pageTitle"></h1>
+      <div class="topright">
+        <button id="farmChip" class="chip" title="Edit my farm profile"></button>
+        <select id="lang" aria-label="Language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option></select>
+        <button id="logout" class="chip" title="Sign out">Sign out</button>
+      </div>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+<dialog id="farmDlg"></dialog>
+<div id="toast" class="hide"></div>
+<script src="/static/app.js"></script>
+<script src="/static/views1.js"></script>
+<script src="/static/views2.js"></script>
+<script src="/static/soil.js"></script>
+<script>AGRO.start();</script>
+</body>
+</html>

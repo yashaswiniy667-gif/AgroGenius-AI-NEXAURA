@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome - AgroGenius AI</title>
+<style>
+:root{--loam:#2a1c12;--loam2:#3b281a;--gold:#f0b43c;--leaf:#2f7a3b;--leafd:#1b5e20;--ink:#1d2a1f;--gr:#5d6b5f;--line:#d3dccf;--bg:#f1f5ee;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#eef3ea;--gr:#a6b3a8;--line:#3a463c;--bg:#121712;--card:#1a211b}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Roboto,"Noto Sans Kannada","Noto Sans Devanagari",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+.hero{position:relative;overflow:hidden;min-height:100vh;background:var(--loam);color:#fff;display:flex;flex-direction:column;padding:24px 6vw 40px}
+.hero>*{position:relative;z-index:2}
+.hero .bg{position:absolute;inset:0;z-index:0;width:100%;height:100%;object-fit:cover;object-position:30% 40%;transform-origin:30% 45%;animation:kb 22s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,12,6,0) 35%,rgba(20,12,6,.55) 68%,rgba(20,12,6,.88) 100%)}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 6px 20px rgba(0,0,0,.3),0 0 0 0 rgba(240,180,60,.6)}50%{box-shadow:0 6px 20px rgba(0,0,0,.3),0 0 0 16px rgba(240,180,60,0)}}
+@keyframes sway{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+.hero h1 span{display:block;opacity:0;animation:up .9s .2s forwards}.hero h1 span+span{animation-delay:.6s}
+.eye{display:inline-block;background:rgba(240,180,60,.92);color:var(--loam);font-weight:700;font-size:14px;padding:5px 12px;border-radius:20px;margin-bottom:14px;opacity:0;animation:up .8s 0s forwards}
+.copy p{opacity:0;animation:up .9s 1s forwards}.cta{opacity:0;animation:up .9s 1.3s forwards,pulse 2.4s 2.4s infinite}
+.hero h1 .hand{display:inline-block;opacity:1;transform-origin:70% 80%;animation:sway 2.2s 1.2s ease-in-out 3}
+.nav>.brand,.nav>div:last-child{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);border-radius:14px;padding:6px 12px}
+@media(prefers-reduced-motion:reduce){.hero .bg,.hero h1 .hand{animation:none}.hero h1 span,.eye,.copy p,.cta{animation:none;opacity:1}}
+@media(max-width:700px){.hero .bg{object-position:22% 40%}}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--loam)}.brand i{font-style:normal;font-size:28px}
+.nav div{display:flex;gap:10px;align-items:center}
+select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}
+.sl{color:var(--loam);font-weight:700;text-decoration:none;padding:8px 14px}
+.copy{margin-top:auto;padding:40px 0 0;max-width:680px}
+.copy h1{font-family:Georgia,"Noto Serif Kannada","Noto Serif Devanagari",serif;font-size:clamp(34px,5.6vw,64px);line-height:1.08;margin:0 0 14px;text-shadow:0 2px 16px rgba(0,0,0,.5)}.copy h1 span+span{color:var(--gold)}
+.copy p{font-size:clamp(16px,2vw,19px);line-height:1.55;color:#f6e9d3;max-width:50ch;margin:0 0 28px}
+.cta{display:inline-block;background:var(--gold);color:var(--loam);font-weight:800;font-size:18px;text-decoration:none;padding:15px 30px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.cta:hover{filter:brightness(1.07)}.cta:focus-visible,.sl:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.sec{max-width:1100px;margin:0 auto;padding:56px 6vw}
+.sec h2{font-family:Georgia,"Noto Serif Kannada","Noto Serif Devanagari",serif;font-size:clamp(24px,3.4vw,34px);margin:0 0 24px;color:var(--leafd)}
+@media(prefers-color-scheme:dark){.sec h2{color:#8fd197}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.c i{font-style:normal;font-size:30px;display:block;margin-bottom:8px}.c b{display:block;margin-bottom:4px}.c span{color:var(--gr);font-size:14.5px;line-height:1.45}
+.steps .c{border-top:4px solid var(--gold)}
+.end{text-align:center;padding:10px 6vw 60px}.end .cta{background:var(--leafd);color:#fff}
+.fine{text-align:center;color:var(--gr);font-size:12.5px;padding:0 6vw 30px}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="bg" src="/static/farmer-hero.jpg" alt="A smiling farmer holding a tablet in a green field at sunrise, with AI dashboards glowing in the sky" fetchpriority="high">
+  <div class="nav"><div class="brand"><i>🌾</i>AgroGenius AI</div>
+    <div><select id="lang" aria-label="Language"><option value="en">English</option><option value="kn">ಕನ್ನಡ</option><option value="hi">हिन्दी</option></select><a class="sl" href="/login" id="sIn"></a></div></div>
+  <div class="copy"><div class="eye" id="h"></div><h1><span><span class="hand" aria-hidden="true">🙏</span> <span id="h1a" style="display:inline;opacity:1;animation:none"></span></span><span id="h1b"></span></h1><p id="p"></p><a class="cta" href="/login" id="cta"></a></div>
+</header>
+<section class="sec"><h2 id="fh"></h2><div class="grid" id="feat"></div></section>
+<section class="sec steps"><h2 id="sh"></h2><div class="grid" id="steps"></div></section>
+<div class="end"><a class="cta" href="/login" id="cta2"></a></div>
+<p class="fine" id="fine"></p>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const T={
+en:{h:"Farming that thinks ahead.",p:"AgroGenius AI reads your weather, soil, crop health and mandi prices, then tells you what to do today and what to grow next.",cta:"Get started",sIn:"Sign in",fh:"What AgroGenius does for your farm",sh:"How it works",fine:"AgroGenius AI gives decision support. Always confirm with your local KVK or agriculture officer.",
+f:[["🍃","Disease detection","Photograph a leaf and get a likely diagnosis with advice."],["🌱","Crop recommendation","See which crop suits your land, soil and season."],["⛅","Weather alerts","Rain and heat warnings so you time spraying and irrigation."],["🧪","Soil report analyzer","Upload a lab report and get plain-language fertilizer guidance."],["📈","Mandi prices","Price trends and a suggested time to sell."],["🤖","Farming assistant","Ask questions in English, Kannada or Hindi."]],
+s:[["1. Tell us about your farm","Add your district, crop and acres."],["2. Let the AI read it","Weather, soil, leaf photos and prices are combined."],["3. Act with confidence","Get clear steps and a profit estimate."]]},
+kn:{h:"ಮುಂದೆ ಯೋಚಿಸುವ ಕೃಷಿ.",p:"ಅಗ್ರೋಜೀನಿಯಸ್ ಎಐ ನಿಮ್ಮ ಹವಾಮಾನ, ಮಣ್ಣು, ಬೆಳೆ ಆರೋಗ್ಯ ಮತ್ತು ಮಂಡಿ ಬೆಲೆಗಳನ್ನು ಓದಿ, ಇಂದು ಏನು ಮಾಡಬೇಕು ಮತ್ತು ಮುಂದೆ ಏನು ಬೆಳೆಯಬೇಕು ಎಂದು ತಿಳಿಸುತ್ತದೆ.",cta:"ಪ್ರಾರಂಭಿಸಿ",sIn:"ಸೈನ್ ಇನ್",fh:"ನಿಮ್ಮ ಹೊಲಕ್ಕೆ ಅಗ್ರೋಜೀನಿಯಸ್ ಏನು ಮಾಡುತ್ತದೆ",sh:"ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ",fine:"ಎಐ ಅಗ್ರೋಜೀನಿಯಸ್ ನಿರ್ಧಾರಕ್ಕೆ ನೆರವು ನೀಡುತ್ತದೆ. ಯಾವಾಗಲೂ ನಿಮ್ಮ ಸ್ಥಳೀಯ ಕೆವಿಕೆ ಅಥವಾ ಕೃಷಿ ಅಧಿಕಾರಿಯನ್ನು ಸಂಪರ್ಕಿಸಿ.",
+f:[["🍃","ರೋಗ ಪತ್ತೆ","ಎಲೆಯ ಫೋಟೋ ತೆಗೆದರೆ ಸಂಭಾವ್ಯ ರೋಗ ಮತ್ತು ಸಲಹೆ ಸಿಗುತ್ತದೆ."],["🌱","ಬೆಳೆ ಶಿಫಾರಸು","ನಿಮ್ಮ ಜಮೀನು, ಮಣ್ಣು ಮತ್ತು ಋತುವಿಗೆ ಸೂಕ್ತ ಬೆಳೆ ತಿಳಿಯಿರಿ."],["⛅","ಹವಾಮಾನ ಎಚ್ಚರಿಕೆ","ಮಳೆ ಮತ್ತು ಬಿಸಿಲಿನ ಎಚ್ಚರಿಕೆಗಳಿಂದ ಸಿಂಪಡಣೆ, ನೀರಾವರಿ ಸಮಯ ಆಯ್ಕೆಮಾಡಿ."],["🧪","ಮಣ್ಣು ಪರೀಕ್ಷಾ ವಿಶ್ಲೇಷಣೆ","ಲ್ಯಾಬ್ ವರದಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ, ಸರಳ ಗೊಬ್ಬರ ಸಲಹೆ ಪಡೆಯಿರಿ."],["📈","ಮಂಡಿ ಬೆಲೆ","ಬೆಲೆ ಪ್ರವೃತ್ತಿ ಮತ್ತು ಮಾರಲು ಸೂಕ್ತ ಸಮಯ."],["🤖","ಕೃಷಿ ಸಹಾಯಕ","ಕನ್ನಡ, ಹಿಂದಿ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಪ್ರಶ್ನೆ ಕೇಳಿ."]],
+s:[["1. ನಿಮ್ಮ ಹೊಲದ ಬಗ್ಗೆ ತಿಳಿಸಿ","ಜಿಲ್ಲೆ, ಬೆಳೆ ಮತ್ತು ಎಕರೆ ಸೇರಿಸಿ."],["2. ಎಐ ಓದಲಿ","ಹವಾಮಾನ, ಮಣ್ಣು, ಎಲೆ ಫೋಟೋ ಮತ್ತು ಬೆಲೆಗಳು ಒಟ್ಟಾಗುತ್ತವೆ."],["3. ವಿಶ್ವಾಸದಿಂದ ಮುಂದುವರಿಯಿರಿ","ಸ್ಪಷ್ಟ ಹೆಜ್ಜೆಗಳು ಮತ್ತು ಲಾಭದ ಅಂದಾಜು ಪಡೆಯಿರಿ."]]},
+hi:{h:"आगे की सोचने वाली खेती।",p:"एग्रोजीनियस एआई आपके मौसम, मिट्टी, फसल की सेहत और मंडी भाव पढ़कर बताता है कि आज क्या करें और आगे क्या उगाएँ।",cta:"शुरू करें",sIn:"साइन इन",fh:"एग्रोजीनियस आपके खेत के लिए क्या करता है",sh:"यह कैसे काम करता है",fine:"एग्रोजीनियस एआई निर्णय में सहायता देता है। हमेशा अपने स्थानीय केवीके या कृषि अधिकारी से पुष्टि करें।",
+f:[["🍃","रोग पहचान","पत्ती की फ़ोटो लें और संभावित रोग व सलाह पाएँ।"],["🌱","फसल सिफारिश","जानें कौन सी फसल आपकी ज़मीन, मिट्टी और मौसम के लिए ठीक है।"],["⛅","मौसम चेतावनी","बारिश और गर्मी की चेतावनी से छिड़काव व सिंचाई का समय तय करें।"],["🧪","मिट्टी जाँच विश्लेषण","लैब रिपोर्ट अपलोड करें और सरल खाद सलाह पाएँ।"],["📈","मंडी भाव","भाव का रुझान और बेचने का सही समय।"],["🤖","खेती सहायक","हिन्दी, कन्नड़ या अंग्रेज़ी में सवाल पूछें।"]],
+s:[["1. अपने खेत के बारे में बताएँ","ज़िला, फसल और एकड़ जोड़ें।"],["2. एआई को पढ़ने दें","मौसम, मिट्टी, पत्ती की फ़ोटो और भाव मिलाए जाते हैं।"],["3. भरोसे से आगे बढ़ें","साफ़ कदम और मुनाफ़े का अनुमान पाएँ।"]]}
+};
+const N={en:["Namaste,","Welcome to AgroGenius"],kn:["ನಮಸ್ಕಾರ,","ಅಗ್ರೋಜೀನಿಯಸ್‌ಗೆ ಸ್ವಾಗತ"],hi:["नमस्ते,","एग्रोजीनियस में आपका स्वागत है"]};
+let lang="en";try{const v=JSON.parse(localStorage.getItem("agro.lang"));if(T[v])lang=v}catch(e){}
+const card=(a)=>'<div class="c">'+(a.length>2?"<i>"+a[0]+"</i>":"")+"<b>"+a[a.length-2]+"</b><span>"+a[a.length-1]+"</span></div>";
+function paint(){const t=T[lang];$("lang").value=lang;document.documentElement.lang=lang;
+  ["h","p","cta","sIn","fh","sh","fine"].forEach(k=>$(k).textContent=t[k]);$("cta2").textContent=t.cta;$("h1a").textContent=N[lang][0];$("h1b").textContent=N[lang][1];document.title=N[lang][0]+" "+N[lang][1];
+  $("feat").innerHTML=t.f.map(card).join("");$("steps").innerHTML=t.s.map(card).join("")}
+$("lang").onchange=()=>{lang=$("lang").value;try{localStorage.setItem("agro.lang",JSON.stringify(lang))}catch(e){}paint()};
+paint();
+})();
+</script>
+</body>
+</html>
