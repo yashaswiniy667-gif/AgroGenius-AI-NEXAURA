@@ -98,7 +98,7 @@ Magic-byte file checks (not just extension), 10 MB / 15-page limits, image-bomb 
 and `python tests/test_engine.py` (original features).
 
 ---
-# NEW: Redesigned dashboard (10 sections)
+## NEW: Redesigned dashboard (11 sections)
 
 A sidebar now organises everything. Your original Farm Advisor features live on inside these pages. Set **My farm** once (district, crop, area, irrigation) using the chip at the top; every page uses it.
 
@@ -106,15 +106,15 @@ A sidebar now organises everything. Your original Farm Advisor features live on 
 |---|---------|--------------|
 | 1 | Dashboard | Farm overview: expected profit, loss risk, yield, selling advice, 7-day weather + alerts, market movers, best crops, recent reports |
 | 2 | Disease Detection | Leaf photo → disease/severity, what to do, whether treatment pays off, PDF report |
-| 3 | Crop Recommendation | Quick risk-adjusted ranking of 13 crops for your district; link to the lab-report version |
-| 4 | Weather Forecast | 14-day forecast for all 31 Karnataka districts, farm alerts (heat, heavy rain, wind, dry spell, fungal-disease weather), best spraying day |
-| 5 | Soil Lab Analyzer | Upload soil lab report → verified values → soil health → top-5 crops → PDF (added as #5, which was missing from your list) |
-| 6 | Market Intelligence | Price trends, 4/12-week forecast with range, best selling week, 52-week stats, **import real Agmarknet CSV** |
-| 7 | Profit Calculator | Investment, loan interest, net profit, ROI, break-even price/yield, price×yield sensitivity table |
-| 8 | AI Farming Assistant | Chat + voice in English / Kannada / Hindi using live weather, price and profit data |
-| 9 | Farmer Marketplace | Post sell/buy listings, browse, privacy-safe inquiries (phone numbers never public) |
-| 10 | Reports & History | Everything you ran, PDF downloads, export/delete |
-
+| 3 | Satellite Early Warning | Register your field, then Sentinel-2 NDVI (cloud-masked) is compared with the field's own history and the crop's growth-stage baseline. Shows a risk level (Normal / Watch / Elevated / High) with reasons, a neighbourhood stress map, time-lapse of past scans, alert history and optional Telegram/email alerts |
+| 4 | Crop Recommendation | Quick risk-adjusted ranking of 13 crops for your district; link to the lab-report version |
+| 5 | Weather Forecast | 14-day forecast for all 31 Karnataka districts, farm alerts (heat, heavy rain, wind, dry spell, fungal-disease weather), best spraying day |
+| 6 | Soil Lab Analyzer | Upload soil lab report → verified values → soil health → top-5 crops → PDF (added as #6, which was missing from your list) |
+| 7 | Market Intelligence | Price trends, 4/12-week forecast with range, best selling week, 52-week stats, **import real Agmarknet CSV** |
+| 8 | Profit Calculator | Investment, loan interest, net profit, ROI, break-even price/yield, price×yield sensitivity table |
+| 9 | AI Farming Assistant | Chat + voice in English / Kannada / Hindi using live weather, price and profit data |
+| 10 | Farmer Marketplace | Post sell/buy listings, browse, privacy-safe inquiries (phone numbers never public) |
+| 11 | Reports & History | Everything you ran, PDF downloads, export/delete |
 ## Honest limits of the new sections
 * **Language:** menu, page titles, assistant, disease/summary text and the weather/price answers work in English/Kannada/Hindi; most other page text is English. Have Kannada/Hindi proofread.
 * **Assistant:** answers come from rules over the app's own live data (works offline, no API key). If you set `ANTHROPIC_API_KEY` (optionally `ASSISTANT_MODEL`), questions it cannot match are sent to a Claude model - that optional path was not tested in the authoring sandbox. Scheme facts (PM-KISAN, PMFBY, KCC...) are summaries - confirm on official portals.
