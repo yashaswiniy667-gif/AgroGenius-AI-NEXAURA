@@ -83,6 +83,12 @@ def locations():
     return dict(districts=sorted(DISTRICTS), crops={k: v["name"] for k, v in CROPS.items()})
 
 
+@router.get("/crop-stages/{crop}")
+def crop_stages(crop: str, sowing_date: Optional[str] = None):
+    from .crop_stages import get_crop_stage_info
+    return get_crop_stage_info(crop, sowing_date=sowing_date)
+
+
 @router.get("/weather/{district}")
 def weather(district: str):
     if district not in CITIES:

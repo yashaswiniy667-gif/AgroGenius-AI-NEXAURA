@@ -1,0 +1,30 @@
+# AgroGenius AI - Deep Learning Crop Disease Detection Configuration
+model:
+  architecture: EfficientNetB0
+  alternative_architecture: MobileNetV3
+  input_size: [224, 224]
+  channels: 3
+  weights: imagenet
+  transfer_learning: true
+  fine_tuning: true
+  fine_tune_layers: 30
+  num_classes: auto
+  output_activation: softmax
+  save_format: keras
+  confidence_threshold: 0.65
+
+training:
+  batch_size: 32
+  epochs: 30
+  learning_rate: 0.0001
+  optimizer: Adam
+  loss: categorical_crossentropy
+  training_split: 0.80
+  validation_split: 0.20
+  test_split: 0.10
+  early_stopping: true
+  early_stopping_patience: 5
+  model_checkpoint: true
+  reduce_lr: true
+  reduce_lr_patience: 3
+  reduce_lr_factor: 0.5
