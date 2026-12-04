@@ -126,3 +126,69 @@ A sidebar now organises everything. Your original Farm Advisor features live on 
 
 ## Tests
 `python tests/test_engine.py` (9, original), `python tests/test_soil.py` (14), `python tests/test_dash.py` (8). A browser walkthrough of all 10 sections (22 checks, 0 JavaScript errors) was run in the authoring sandbox with FastAPI replaced by a lightweight stand-in, so run the real server once before the demo.
+---
+# NEW: Satellite Early Warning (Sentinel-2 crop stress monitoring)
+
+Open the app and click **"Satellite Early Warning"** in the sidebar. It watches the farmer's registered fields from space and flags **possible crop stress** before it is visible from the ground.
+
+**Workflow:** 1 Register a field (draw or place the plot on the map, pick crop, sowing date) → 2 the app fetches recent Sentinel-2 scenes → 3 cloud, shadow and water pixels are masked → 4 NDVI is computed for the field → 5 it is compared with the field's own history and with a crop growth-stage baseline → 6 a risk level is shown with the reasons → 7 nearby fields are compared on the neighbourhood stress map → 8 alerts are stored (and optionally sent).
+
+## What it does
+* **Data source:** Sentinel-2 L2A imagery from the Microsoft Planetary Computer STAC API (free, no API key needed for reading public data).
+* **Vegetation index:** NDVI = (B08 - B04) / (B08 + B04), using the `SCL` scene-classification band to mask clouds, cloud shadows and water.
+* **Anomaly detection:** the latest NDVI is compared with earlier scenes for the same field and with the expected range for the crop's growth stage. A sudden drop or a value well below the baseline raises the risk.
+* **Explainable risk levels:** `Normal`, `Watch`, `Elevated`, `High`. Rule-based and transparent, so every alert shows *why* it was raised (NDVI change, acquisition date, cloud cover). The status colours are fixed and always shown with the text label.
+* **My Registered Fields:** list, select, re-scan and delete fields (single or "Select multiple").
+* **Field & Neighbourhood Stress Map:** Leaflet map with Esri World Imagery and OpenStreetMap layers, a radius selector (for example 3 km), "Fit to my field" and "Re-scan Satellite". Nearby fields are compared **without revealing neighbour names or exact details**.
+* **Locations:** village / taluk / district lookup from the LGD Karnataka directory (`data/locations/*.json`, built by `scripts/build_locations.py`), plus OpenStreetMap Nominatim for geocoding.
+* **Alert history:** every alert is stored and can be reviewed.
+* **Time-lapse and growth timeline:** step through past scans of a field and see the current crop stage (stage guide in `data/crop_stages.json`, marked "verify with KVK").
+
+## Notifications (optional, opt-in)
+Alerts can be sent outside the app, only if the farmer opts in. Copy `.env.example` to `.env` and fill in only the channels you need.
+* **In-app:** always available.
+* **Telegram:** create a bot with BotFather, put the token in `.env`, then link your chat with a one-time code from the Alerts & Preferences page.
+* **Email:** SMTP settings in `.env`.
+* **Console:** used automatically when no credentials are set (good for testing).
+* **SMS / WhatsApp:** placeholders only. India needs DLT registration and approved templates before they can be enabled.
+* Messages use the wording **"possible crop stress"**, are available in English and Kannada, and respect quiet hours and a per-field 24-hour rate limit.
+
+## Honest limits (tell the judges)
+* **It estimates, it does not diagnose.** NDVI shows how green the field looks from space. A low value can come from drought, pests, disease, nutrient problems, harvest, ploughing or a mis-drawn boundary. The app says "possible crop stress" and asks the farmer to **verify in the field and confirm with the local KVK / agriculture officer**.
+* **Clouds:** Sentinel-2 cannot see through cloud. In the monsoon there may be no usable scene for weeks, and the page shows the date of the last clear scene instead of guessing.
+* **Resolution:** 10 m pixels. Very small or narrow plots (a fraction of an acre) are noisy.
+* **Revisit time:** about every 5 days at best.
+* **Baselines and thresholds** are indicative agronomic rules, not trained on local yield outcomes. Edit them in `app/satellite/` for your crop and region.
+* **Internet needed:** satellite lookups need access to Planetary Computer. Offline, the page says so rather than showing fake data.
+* **Demo data** is labelled `[DEMO]` wherever it is simulated.
+
+## Tests
+`python -u tests/test_satellite.py` (fields, scans, risk rules, delete, notifications with mocked Telegram/SMTP) and `python -u tests/test_stages_and_timelapse.py` (growth stage and time-lapse frames).
+
+---
+# NEW: Updates to the existing sections
+
+These notes **supersede** the older notes above where they differ.
+
+* **Accounts and security:** sign-up / login is now included (PBKDF2-SHA256 password hashing, HMAC-signed HttpOnly session cookies, login rate limiting). Fields, preferences and alerts belong to the logged-in user. The older "no login" notes for the Marketplace and Soil sections describe the original prototype.
+* **App address:** open `http://127.0.0.1:8000/app` after starting the server with `python -m uvicorn app.main:app --host 127.0.0.1 --port 8000`.
+* **Disease Detection:**
+  * Gives the most likely disease **for the selected crop**, a plain-language explanation, non-chemical steps first, and medicine options by **active ingredient only** (no doses; "dose and waiting period as per product label, confirm with KVK").
+  * Uses the trained CNN only for crops listed in `models/model_card.json`. Otherwise it uses a guided symptom check plus the colour estimate, and labels the result clearly as an estimate.
+  * `data/disease_knowledge.json` is drafted content and **must be reviewed by a KVK / agriculture officer** before real farmers use it.
+  * Train your own model: place images in `data/plantvillage/` and `data/cotton/` (folder layout `<crop>___<disease>` or `data/cotton/<Disease>/`), then run `python prepare_disease_data.py` and `python train_disease_cnn.py --quick --crops cotton` (quick pipeline test), then `python train_disease_cnn.py --crops cotton,tomato,maize --epochs 20`. Datasets are **not** included in the repository.
+* **Talk to a KVK:** the nearest Krishi Vigyan Kendra is shown with call, directions and a "share diagnosis" button. Data comes from `data/kvk_directory.json` (import real data with `python import_kvk_directory.py`). Check every phone number and its `last_verified` date before release. The national Kisan Call Centre number is kept in a config constant; verify it on the official source.
+* **Installable app (PWA):** the site can be added to a phone home screen (needs https on a phone). The service worker caches only static files, never `/api/` data.
+* **Theme and animation:** new green, nature-style theme with animations that respect `prefers-reduced-motion`.
+* **Admin endpoints:** model loading and training endpoints are protected by `ADMIN_TOKEN` in `.env`. The DL Model Config page has been removed from the farmer-facing UI.
+
+## Setup additions
+```bash
+pip install -r requirements.txt          # core app
+pip install -r requirements-ml.txt       # optional: TensorFlow for the disease CNN
+cp .env.example .env                     # Windows: copy .env.example .env
+```
+`.env`, `data/*.db`, trained models and datasets are **not** in the repository (see `.gitignore`). The soil crop model and the other cached models are rebuilt on first start.
+
+## Deployment notes
+`Procfile`, `runtime.txt` and a `/health` endpoint are included. On a free host, SQLite files may be wiped on restart unless you attach a persistent disk, and TensorFlow may not fit in memory (the app falls back to the colour estimate without it). Put all secrets in the host's environment variables, never in the repository.
